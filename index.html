@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For You ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream: #fbf3ec;
+  --blush: #f3d9dd;
+  --rose: #d98a9a;
+  --burgundy: #8c4a5a;
+  --sage: #94a986;
+  --ink: #4a3b3e;
+  --soft: #7a6569;
+  --gold: #c9a45c;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: linear-gradient(160deg, var(--cream), var(--blush));
+  font-family: "Outfit", sans-serif;
+  color: var(--ink);
+}
+
+#app {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* ---------- BACKGROUND ---------- */
+
+#background {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.rose {
+  position: absolute;
+  font-size: 65px;
+  opacity: 0.3;
+  filter: drop-shadow(0 8px 12px rgba(140, 74, 90, 0.15));
+  animation: sway 6s ease-in-out infinite;
+}
+
+.rose:nth-child(1) {
+  top: 4%;
+  left: 2%;
+}
+
+.rose:nth-child(2) {
+  top: 27%;
+  left: -5px;
+  font-size: 50px;
+  animation-delay: -2s;
+}
+
+.rose:nth-child(3) {
+  bottom: 8%;
+  left: 3%;
+  font-size: 55px;
+  animation-delay: -4s;
+}
+
+.rose:nth-child(4) {
+  top: 5%;
+  right: 2%;
+  font-size: 70px;
+  animation-delay: -1s;
+}
+
+.rose:nth-child(5) {
+  top: 30%;
+  right: -5px;
+  font-size: 50px;
+  animation-delay: -3s;
+}
+
+.rose:nth-child(6) {
+  bottom: 8%;
+  right: 3%;
+  font-size: 60px;
+  animation-delay: -5s;
+}
+
+@keyframes sway {
+  0%, 100% {
+    transform: rotate(-4deg) translateY(0);
+  }
+
+  50% {
+    transform: rotate(4deg) translateY(-7px);
+  }
+}
+
+/* ---------- PETALS ---------- */
+
+#petals,
+#hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+#petals {
+  z-index: 3;
+}
+
+#hearts {
+  z-index: 20;
+}
+
+.petal {
+  position: absolute;
+  top: -30px;
+  font-size: 16px;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(0) rotate(0);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.8;
+  }
+
+  100% {
+    transform:
+      translate(var(--drift), 110vh)
+      rotate(var(--spin));
+    opacity: 0;
+  }
+}
+
+.heart {
+  position: absolute;
+  bottom: -30px;
+  font-size: 22px;
+  animation: floatUp ease-out forwards;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(0.5);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  100% {
+    transform:
+      translate(var(--drift), -110vh)
+      scale(1.1)
+      rotate(var(--rotate));
+    opacity: 0;
+  }
+}
+
+/* ---------- PAGES ---------- */
+
+.page {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px;
+
+  opacity: 0;
+  transform: translateY(25px) scale(0.98);
+  pointer-events: none;
+
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+
+.page.active {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.card {
+  width: 100%;
+  max-width: 500px;
+
+  padding: 50px 42px;
+
+  text-align: center;
+
+  background: rgba(255, 255, 255, 0.58);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 28px;
+
+  box-shadow:
+    0 20px 60px -20px rgba(140, 74, 90, 0.35);
+}
+
+.eyebrow {
+  margin-bottom: 14px;
+
+  color: var(--rose);
+
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0 0 30px;
+
+  color: var(--burgundy);
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: 42px;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+/* ---------- BUTTONS ---------- */
+
+.btn-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+
+.btn {
+  border: 0;
+  border-radius: 999px;
+
+  padding: 15px 30px;
+
+  background: linear-gradient(
+    135deg,
+    var(--rose),
+    var(--burgundy)
+  );
+
+  color: white;
+
+  font-family: "Outfit", sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 10px 24px -8px rgba(140, 74, 90, 0.55);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 14px 30px -8px rgba(140, 74, 90, 0.6);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--burgundy);
+  border: 1.5px solid var(--rose);
+  box-shadow: none;
+}
+
+/* ---------- NO BUTTON ---------- */
+
+#noBtn {
+  position: relative;
+  z-index: 10;
+}
+
+#noBtn.dodging {
+  position: fixed;
+  margin: 0;
+  z-index: 100;
+  transition:
+    left 0.25s cubic-bezier(.22, 1, .36, 1),
+    top 0.25s cubic-bezier(.22, 1, .36, 1);
+}
+
+#noBtn.shake {
+  animation: shake 0.3s ease;
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  25% {
+    transform: scale(1.08) rotate(-4deg);
+  }
+
+  50% {
+    transform: scale(0.96) rotate(4deg);
+  }
+
+  75% {
+    transform: scale(1.05) rotate(-2deg);
+  }
+}
+
+/* ---------- LETTER ---------- */
+
+#page3 .card {
+  max-width: 560px;
+  max-height: 84vh;
+  overflow-y: auto;
+
+  text-align: left;
+  padding: 42px 38px;
+}
+
+.letter-title {
+  margin: 0 0 25px;
+
+  color: var(--burgundy);
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: 27px;
+  font-style: italic;
+  font-weight: 500;
+
+  text-align: center;
+}
+
+.letter-body {
+  white-space: pre-line;
+
+  color: var(--ink);
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: 19px;
+  line-height: 1.75;
+}
+
+.letter-actions {
+  margin-top: 28px;
+  text-align: center;
+}
+
+.thanks {
+  display: none;
+
+  margin-top: 18px;
+
+  color: var(--burgundy);
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: 19px;
+  font-style: italic;
+}
+
+.thanks.show {
+  display: block;
+}
+
+.glow {
+  animation: glow 1.2s ease;
+}
+
+@keyframes glow {
+  50% {
+    transform: scale(1.02);
+    box-shadow:
+      0 30px 80px -20px rgba(201, 164, 92, 0.6);
+  }
+}
+
+/* ---------- MOBILE ---------- */
+
+@media (max-width: 640px) {
+  .card {
+    padding: 40px 25px;
+    border-radius: 24px;
+  }
+
+  .title {
+    font-size: 32px;
+  }
+
+  #page3 .card {
+    padding: 36px 25px;
+  }
+
+  .letter-body {
+    font-size: 18px;
+  }
+
+  .letter-title {
+    font-size: 24px;
+  }
+
+  .rose {
+    font-size: 45px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="app">
+
+  <!-- Simple background roses -->
+  <div id="background" aria-hidden="true">
+    <div class="rose">🌹</div>
+    <div class="rose">🌹</div>
+    <div class="rose">🌹</div>
+    <div class="rose">🌹</div>
+    <div class="rose">🌹</div>
+    <div class="rose">🌹</div>
+  </div>
+
+  <div id="petals"></div>
+  <div id="hearts"></div>
+
+  <!-- PAGE 1 -->
+
+  <section class="page active" id="page1">
+
+    <div class="card">
+
+      <div class="eyebrow">
+        Heyyyyyy!! Aduuuu!!
+      </div>
+
+      <h1 class="title">
+        Im Genuinelyyy Soryyyy!!!
+      </h1>
+
+      <button class="btn" id="talkBtn">
+        Let's Talk!? ❤️
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- PAGE 2 -->
+
+  <section class="page" id="page2">
+
+    <div class="card">
+
+      <div class="eyebrow">
+        Aduuuuu!!!
+      </div>
+
+      <h1 class="title">
+        I know I fcked up...
+        but I really hope you can
+        forgive me, will you try to🥹!??
+      </h1>
+
+      <div class="btn-row">
+
+        <button class="btn ghost" id="yesBtn">
+          Yes 💗
+        </button>
+
+        <button class="btn" id="noBtn">
+          No 😠
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- PAGE 3 -->
+
+  <section class="page" id="page3">
+
+    <div class="card" id="letterCard">
+
+      <div class="letter-title">
+       For Youu!!❤️
+      </div>
+
+      <div class="letter-body">Hey Aduuu,
+I know I made a mistake, and I don't want to make excuses for it or justify it.
+Im here because i genuinely wanted to apologize!
+I understand that what I did hurt you, and I'm genuinely sorry. You didn't deserve to feel that way because of me.
+I know saying "sorry" doesn't automatically fix everything, but I want you to know that I recognize where I went wrong. I should have handled things differently, and I'll take responsibility for that.
+I don't expect you to stop being angry just because I apologized. You have every right to feel how you feel. I just want you to know that I'm truly sorry and that your feelings matter to me!!
+Yeah I know you are too angry on me. You have all the rights scream on me, slap the hell outta me, but don't leave me naah!
+Im genuinely missing all your yapping. Without them everything has actually gone so silent!
+I'm grateful for you more than I probably say enough.
+And if I could go back and change that moment, I would.
+However it's your call at the end. I'll just say ki I won't give up on you!!
+I'm sorry, Aduuu. ❤️</div>
+
+      <div class="letter-actions">
+
+        <button class="btn" id="hugBtn">
+          Can I have a hug? 🫂
+        </button>
+
+        <div class="thanks" id="thanks">
+          Thank you for hearing me out. ❤️
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</div>
+
+
+<script>
+"use strict";
+
+/* ---------- HELPERS ---------- */
+
+const $ = id => document.getElementById(id);
+
+function random(min, max) {
+  return Math.random() * (max - min) + min;
+}
+
+
+/* ---------- PAGE NAVIGATION ---------- */
+
+function showPage(number) {
+
+  document.querySelector(".page.active")
+    .classList.remove("active");
+
+  $("page" + number)
+    .classList.add("active");
+
+  spawnPetals(8);
+
+  // If the No button escaped to <body> during Page 2 and we're
+  // navigating away from it, hide it so it doesn't float over
+  // whichever page is now showing.
+  if (number !== 2) {
+    $("noBtn").style.display = "none";
+  }
+}
+
+$("talkBtn").addEventListener("click", () => {
+  showPage(2);
+});
+
+$("yesBtn").addEventListener("click", () => {
+  showPage(3);
+});
+
+
+/* ---------- FALLING PETALS ---------- */
+
+function createPetal() {
+
+  const petal = document.createElement("div");
+
+  petal.className = "petal";
+  petal.textContent = "🌸";
+
+  petal.style.left =
+    random(0, 100) + "vw";
+
+  petal.style.setProperty(
+    "--drift",
+    random(-120, 120) + "px"
+  );
+
+  petal.style.setProperty(
+    "--spin",
+    random(-360, 360) + "deg"
+  );
+
+  petal.style.animationDuration =
+    random(8, 14) + "s";
+
+  $("petals").appendChild(petal);
+
+  petal.addEventListener(
+    "animationend",
+    () => petal.remove()
+  );
+}
+
+function spawnPetals(amount) {
+
+  for (let i = 0; i < amount; i++) {
+    setTimeout(createPetal, i * 80);
+  }
+}
+
+/* Ambient petals */
+
+setInterval(() => {
+
+  if (!document.hidden) {
+    createPetal();
+  }
+
+}, 900);
+
+spawnPetals(6);
+
+
+/* =========================================================
+   NO BUTTON DODGING
+   (6 fixed, responsive escape positions — no random x/y)
+   ========================================================= */
+
+const noBtn = $("noBtn");
+
+let isDodging = false;          // short cooldown guard between dodges
+let lastPositionIndex = -1;     // avoid repeating the same spot twice in a row
+let noBtnWidth = null;          // locked-in size once the button goes fixed
+let noBtnHeight = null;
+
+
+/*
+   Only dodge while Page 2 is actually the visible page. Page 2 is
+   present in the DOM (just opacity:0) even while Page 1 is showing,
+   so without this guard the button could react to the mouse before
+   it's ever on screen.
+*/
+
+function isNoButtonVisible() {
+  return $("page2").classList.contains("active");
+}
+
+
+/*
+   Compute the 6 predefined escape positions from the current
+   viewport size and the button's own (locked-in) dimensions.
+   Always exactly 6 — top/middle/bottom on left/right — each with
+   enough padding to stay fully visible and tappable on any screen.
+*/
+
+function getEscapePositions() {
+
+  const btnW = noBtnWidth || noBtn.getBoundingClientRect().width;
+  const btnH = noBtnHeight || noBtn.getBoundingClientRect().height;
+
+  const padding = Math.max(16, Math.min(28, window.innerWidth * 0.05));
+
+  const leftX = padding;
+  const rightX = Math.max(padding, window.innerWidth - btnW - padding);
+
+  const topY = padding;
+  const bottomY = Math.max(padding, window.innerHeight - btnH - padding);
+  const middleY = Math.min(
+    bottomY,
+    Math.max(topY, window.innerHeight / 2 - btnH / 2)
+  );
+
+  return [
+    { x: leftX,  y: topY },     // top-left
+    { x: rightX, y: topY },     // top-right
+    { x: leftX,  y: middleY },  // middle-left
+    { x: rightX, y: middleY },  // middle-right
+    { x: leftX,  y: bottomY },  // bottom-left
+    { x: rightX, y: bottomY }   // bottom-right
+  ];
+}
+
+
+/*
+   Switch the button from its normal spot in the .btn-row
+   over to fixed positioning, capturing its current on-screen
+   spot first so there's no visual jump.
+*/
+
+function armNoButton() {
+
+  if (noBtn.classList.contains("dodging")) return;
+
+  const rect = noBtn.getBoundingClientRect();
+
+  noBtnWidth = rect.width;
+  noBtnHeight = rect.height;
+
+  noBtn.style.width = rect.width + "px";
+  noBtn.style.height = rect.height + "px";
+  noBtn.style.left = rect.left + "px";
+  noBtn.style.top = rect.top + "px";
+
+  /*
+     .page has a CSS transform (for the fade/slide transition), and an
+     ancestor with a transform becomes the containing block for any
+     position:fixed descendant — which would trap the button inside
+     the card's box instead of the real viewport. Moving it to <body>
+     once it starts dodging sidesteps that entirely.
+  */
+  document.body.appendChild(noBtn);
+
+  noBtn.classList.add("dodging");
+
+  // force reflow so the left/top change below transitions smoothly
+  void noBtn.offsetWidth;
+}
+
+
+/*
+   Pick one of the 6 positions at random, preferring a different
+   one than last time when there's a choice available.
+*/
+
+function pickPositionIndex(total) {
+
+  if (total <= 1) return 0;
+
+  let index;
+
+  do {
+    index = Math.floor(Math.random() * total);
+  } while (index === lastPositionIndex);
+
+  lastPositionIndex = index;
+
+  return index;
+}
+
+
+/*
+   Move the No button to one of the 6 fixed escape positions.
+*/
+
+function dodgeNoButton() {
+
+  if (isDodging) return;
+  isDodging = true;
+
+  armNoButton();
+
+  const positions = getEscapePositions();
+  const index = pickPositionIndex(positions.length);
+  const target = positions[index];
+
+  noBtn.style.left = target.x + "px";
+  noBtn.style.top = target.y + "px";
+
+  noBtn.classList.remove("shake");
+  void noBtn.offsetWidth;
+  noBtn.classList.add("shake");
+
+  setTimeout(() => {
+    isDodging = false;
+  }, 260);
+}
+
+
+/* ---------- DESKTOP: escape as the cursor gets close, or on click ---------- */
+
+document.addEventListener("pointermove", event => {
+
+  if (event.pointerType === "touch") return; // touch is handled separately below
+  if (!isNoButtonVisible()) return;
+
+  const rect = noBtn.getBoundingClientRect();
+
+  const closestX = Math.max(rect.left, Math.min(event.clientX, rect.right));
+  const closestY = Math.max(rect.top, Math.min(event.clientY, rect.bottom));
+
+  const distance = Math.hypot(
+    event.clientX - closestX,
+    event.clientY - closestY
+  );
+
+  if (distance < 70) {
+    dodgeNoButton();
+  }
+
+});
+
+noBtn.addEventListener("pointerenter", event => {
+  if (event.pointerType === "touch") return;
+  if (!isNoButtonVisible()) return;
+  dodgeNoButton();
+});
+
+noBtn.addEventListener("click", event => {
+  event.preventDefault();
+  if (!isNoButtonVisible()) return;
+  dodgeNoButton();
+});
+
+
+/* ---------- MOBILE / TOUCH: jump away the instant it's touched ---------- */
+
+noBtn.addEventListener(
+  "pointerdown",
+  event => {
+    if (event.pointerType !== "touch") return;
+    event.preventDefault();
+    if (!isNoButtonVisible()) return;
+    dodgeNoButton();
+  },
+  { passive: false }
+);
+
+noBtn.addEventListener(
+  "touchstart",
+  event => {
+    event.preventDefault();
+    if (!isNoButtonVisible()) return;
+    dodgeNoButton();
+  },
+  { passive: false }
+);
+
+
+/* ---------- KEEP BUTTON WITHIN ONE OF THE 6 SPOTS ON RESIZE ---------- */
+
+window.addEventListener("resize", () => {
+
+  if (!noBtn.classList.contains("dodging")) return;
+
+  noBtnWidth = noBtn.getBoundingClientRect().width;
+  noBtnHeight = noBtn.getBoundingClientRect().height;
+
+  const positions = getEscapePositions();
+  const index = lastPositionIndex >= 0 && lastPositionIndex < positions.length
+    ? lastPositionIndex
+    : 0;
+
+  const target = positions[index];
+
+  noBtn.style.left = target.x + "px";
+  noBtn.style.top = target.y + "px";
+});
+
+
+/* =========================================================
+   HUG BUTTON
+   ========================================================= */
+
+let hugUsed = false;
+
+$("hugBtn").addEventListener("click", () => {
+
+  if (hugUsed) return;
+
+  hugUsed = true;
+
+  const button = $("hugBtn");
+  const card = $("letterCard");
+
+  button.disabled = true;
+  button.style.opacity = "0.55";
+
+  card.classList.add("glow");
+
+  $("thanks").classList.add("show");
+
+
+  /* Heart explosion */
+
+  for (let i = 0; i < 25; i++) {
+
+    setTimeout(() => {
+
+      const heart =
+        document.createElement("div");
+
+      heart.className = "heart";
+      heart.textContent = "❤️";
+
+      heart.style.left =
+        random(10, 90) + "vw";
+
+      heart.style.setProperty(
+        "--drift",
+        random(-100, 100) + "px"
+      );
+
+      heart.style.setProperty(
+        "--rotate",
+        random(-30, 30) + "deg"
+      );
+
+      heart.style.animationDuration =
+        random(4, 7) + "s";
+
+      $("hearts").appendChild(heart);
+
+      heart.addEventListener(
+        "animationend",
+        () => heart.remove()
+      );
+
+    }, i * 70);
+
+  }
+
+  spawnPetals(15);
+
+  setTimeout(() => {
+    card.classList.remove("glow");
+  }, 1200);
+
+});
+</script>
+
+</body>
+</html>
